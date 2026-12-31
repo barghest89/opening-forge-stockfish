@@ -23,3 +23,7 @@ Stockfish is developed by the [Stockfish developers](https://github.com/official
 Download all five release assets into one directory and run `sha256sum -c SHA256SUMS`. For application builds, additionally compare the executable SHA-256 against the independently pinned value in the application repository; the release manifest alone is not a trust anchor.
 
 Builds use Android NDK r28c, ARMv8, embedded networks and 16 KiB ELF load alignment. A release must pass ELF and UCI checks and a real 16 KiB Android device check before being distributed. See the release-specific BUILD.md for the exact recipe and validation details.
+
+## Maintainer release upload
+
+After the engine CI job and independent review, upload the five assets via GitHub's New release page, or run `bash publish-release.sh TAG ASSET_DIRECTORY` with an authenticated GitHub CLI. The helper validates the checksum manifest, refuses existing releases/tags, and creates a draft only. Review and publish the draft manually. Never add authentication tokens to this repository.
